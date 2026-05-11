@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SplitEase - Track group expenses, see who paid what, and settle up fairly.">
+    <title>SplitEase — Group Expense Splitter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
+                <h1>Split<span>Ease</span></h1>
+            </div>
+            <p class="tagline">Track group expenses. Settle up fairly.</p>
+        </header>
+
+        <div class="user-bar" id="userBar">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span class="user-name" id="userName">User</span>
+            </div>
+            <button class="btn btn-logout" id="logoutBtn" title="Logout">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                Logout
+            </button>
+        </div>
+
+        <nav class="tab-nav" id="tabNav">
+            <button class="tab-btn active" data-tab="new-expense" id="tabNewExpense">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                New Expense
+            </button>
+            <button class="tab-btn" data-tab="history" id="tabHistory">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                History
+            </button>
+        </nav>
+
+        <main class="tab-content">
+            <!-- NEW EXPENSE TAB -->
+            <section class="tab-panel active" id="panelNewexpense">
+
+                <!-- Step 1: Expense Info -->
+                <div class="card" id="expenseInfoCard">
+                    <div class="card-header"><h2>Expense Info</h2><span class="badge">Step 1</span></div>
+                    <div class="form-group">
+                        <label for="expenseTitle">Title / Description</label>
+                        <input type="text" id="expenseTitle" placeholder="e.g. Weekend Trip, Project Budget, Dinner...">
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseDate">Date</label>
+                        <input type="date" id="expenseDate">
+                    </div>
+                </div>
+
+                <!-- Step 2: Add People & Contributions -->
+                <div class="card" id="contributionsCard">
+                    <div class="card-header"><h2>Who Paid What?</h2><span class="badge">Step 2</span></div>
+                    <p class="card-desc">Add each person and how much they contributed.</p>
+
+                    <div class="add-person-row">
+                        <input type="text" id="personNameInput" placeholder="Name" autocomplete="off">
+                        <div class="input-icon contribution-input-wrap">
+                            <span class="input-prefix">₹</span>
+                            <input type="number" id="personAmountInput" placeholder="Amount paid" min="0" step="1">
+                        </div>
+                        <button class="btn btn-add" id="addPersonBtn" title="Add person">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                    </div>
+
+                    <div class="people-list" id="peopleList">
+                        <div class="empty-state" id="emptyPeople">
+                            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            <p>Add people and their contributions above</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Summary -->
+                <div class="card summary-card" id="liveSummaryCard">
+                    <div class="card-header"><h2>Live Summary</h2></div>
+                    <div class="summary-stats" id="summaryStats">
+                        <div class="stat-box">
+                            <span class="stat-label">Total Spent</span>
+                            <span class="stat-value" id="statTotal">₹0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">People</span>
+                            <span class="stat-value" id="statPeople">0</span>
+                        </div>
+                        <div class="stat-box highlight">
+                            <span class="stat-label">Each Should Pay</span>
+                            <span class="stat-value" id="statEach">₹0</span>
+                        </div>
+                    </div>
+
+                    <!-- Who Owes Whom -->
+                    <div class="settlements-section" id="settlementsSection">
+                        <h3 class="section-title">Settlements Needed</h3>
+                        <div id="settlementsList" class="settlements-list"></div>
+                    </div>
+
+                    <!-- Per Person Breakdown -->
+                    <div class="breakdown-section" id="breakdownSection">
+                        <h3 class="section-title">Per-Person Breakdown</h3>
+                        <div id="breakdownList" class="breakdown-list"></div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-row">
+                    <button class="btn btn-secondary" id="resetBtn">Reset</button>
+                    <button class="btn btn-primary" id="saveBtn">Save Expense</button>
+                </div>
+            </section>
+
+            <!-- HISTORY TAB -->
+            <section class="tab-panel" id="panelHistory">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Expense History</h2>
+                        <button class="btn btn-icon btn-danger" id="clearHistoryBtn" title="Clear all">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        </button>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <div class="empty-state" id="emptyHistory">
+                            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                            <p>No saved expenses yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer"><p>Created by <strong>Shashank S</strong> · SplitEase © 2026</p></footer>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Expense Details</h2>
+                <button class="btn btn-icon" id="closeModalBtn" title="Close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalCloseBtn">Close</button>
+                <button class="btn btn-danger" id="modalDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
